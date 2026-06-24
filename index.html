@@ -1,0 +1,387 @@
+
+<style>
+  @import url('https://fonts.googleapis.com/css2?family=Press+Start+2P&family=Share+Tech+Mono&display=swap');
+
+  .arc-wrap {
+    background: #0a0a12;
+    border: 3px solid #ff00ff;
+    border-radius: 4px;
+    padding: 0;
+    font-family: 'Share Tech Mono', monospace;
+    overflow: hidden;
+    box-shadow: 0 0 0 1px #ff00ff40;
+  }
+
+  .arc-header {
+    background: #0f0f1e;
+    border-bottom: 2px solid #ff00ff;
+    padding: 18px 20px 14px;
+    text-align: center;
+    position: relative;
+  }
+
+  .arc-header-sub {
+    font-family: 'Share Tech Mono', monospace;
+    font-size: 10px;
+    color: #00ffff;
+    letter-spacing: 0.3em;
+    margin-bottom: 8px;
+  }
+
+  .arc-header-title {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 13px;
+    color: #fff;
+    line-height: 1.7;
+    text-shadow: 0 0 10px #ff00ff, 0 0 20px #ff00ff80;
+  }
+
+  .arc-header-title span {
+    color: #ffff00;
+    text-shadow: 0 0 10px #ffff00, 0 0 20px #ffff0060;
+  }
+
+  .arc-coins {
+    font-size: 10px;
+    color: #ffff00;
+    margin-top: 10px;
+    letter-spacing: 0.2em;
+    animation: blink 1.2s step-end infinite;
+  }
+
+  @keyframes blink { 0%,100%{opacity:1} 50%{opacity:0} }
+
+  .arc-body { padding: 12px 14px 16px; }
+
+  .arc-section-header {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    letter-spacing: 0.08em;
+    margin: 18px 0 8px;
+    padding: 7px 10px;
+    border-left: 3px solid;
+  }
+
+  .arc-section-header i { font-size: 14px; }
+
+  .s1-h { color: #ff00ff; border-color: #ff00ff; background: #ff00ff12; }
+  .s2-h { color: #00ffff; border-color: #00ffff; background: #00ffff10; }
+  .s3-h { color: #ffff00; border-color: #ffff00; background: #ffff0010; }
+  .s4-h { color: #ff6600; border-color: #ff6600; background: #ff660010; }
+  .s5-h { color: #00ff88; border-color: #00ff88; background: #00ff8810; }
+  .s6-h { color: #ff88ff; border-color: #ff88ff; background: #ff88ff10; }
+  .s7-h { color: #ff3333; border-color: #ff3333; background: #ff333310; }
+
+  .arc-item {
+    border: 1px solid #ffffff15;
+    border-radius: 2px;
+    background: #0f0f1e;
+    margin-bottom: 5px;
+    overflow: hidden;
+    transition: border-color 0.15s;
+  }
+
+  .arc-item:hover { border-color: #ffffff35; }
+
+  .arc-q {
+    display: flex;
+    align-items: flex-start;
+    gap: 10px;
+    padding: 10px 12px;
+    cursor: pointer;
+    user-select: none;
+  }
+
+  .arc-num {
+    font-family: 'Press Start 2P', monospace;
+    font-size: 8px;
+    min-width: 24px;
+    text-align: center;
+    padding-top: 2px;
+    flex-shrink: 0;
+  }
+
+  .arc-q-text {
+    flex: 1;
+    font-size: 12px;
+    color: #e0e0e0;
+    line-height: 1.55;
+  }
+
+  .arc-q-tag {
+    display: block;
+    font-size: 10px;
+    color: #888;
+    margin-top: 3px;
+    letter-spacing: 0.02em;
+  }
+
+  .arc-chevron {
+    font-size: 14px;
+    color: #888;
+    flex-shrink: 0;
+    transition: transform 0.2s;
+    margin-top: 1px;
+  }
+
+  .arc-item.open .arc-chevron { transform: rotate(180deg); }
+
+  .arc-body-text {
+    display: none;
+    padding: 0 12px 11px 46px;
+    font-size: 12px;
+    line-height: 1.75;
+    border-top: 1px solid #ffffff12;
+  }
+
+  .arc-item.open .arc-body-text { display: block; }
+
+  .arc-body-text p { margin: 9px 0 0; }
+  .arc-body-text ul { margin: 6px 0 0; padding-left: 16px; }
+  .arc-body-text ul li { margin-bottom: 4px; }
+  .arc-body-text strong { color: #fff; }
+  .arc-res {
+    margin-top: 10px;
+    padding-top: 9px;
+    border-top: 1px dashed #ffffff20;
+  }
+
+  .s1 .arc-num { color: #ff00ff; }
+  .s1 .arc-body-text { color: #ff88ff; }
+  .s2 .arc-num { color: #00ffff; }
+  .s2 .arc-body-text { color: #88ffff; }
+  .s3 .arc-num { color: #ffff00; }
+  .s3 .arc-body-text { color: #ffff88; }
+  .s4 .arc-num { color: #ff8800; }
+  .s4 .arc-body-text { color: #ffbb66; }
+  .s5 .arc-num { color: #00ff88; }
+  .s5 .arc-body-text { color: #88ffcc; }
+  .s6 .arc-num { color: #cc88ff; }
+  .s6 .arc-body-text { color: #ddaaff; }
+  .s7 .arc-num { color: #ff4444; }
+  .s7 .arc-body-text { color: #ff9999; }
+
+  .arc-footer {
+    text-align: center;
+    font-family: 'Press Start 2P', monospace;
+    font-size: 7px;
+    color: #444;
+    padding: 12px;
+    border-top: 1px solid #ff00ff30;
+    letter-spacing: 0.1em;
+  }
+</style>
+
+<div class="arc-wrap">
+  <div class="arc-header">
+    <div class="arc-header-sub">▶ ARCADE ROLEPLAY ◀</div>
+    <div class="arc-header-title">NORMATIVA<br><span>GENERAL</span></div>
+    <div class="arc-header-sub" style="margin-top:8px;margin-bottom:0">— CASOS PRÁCTICOS —</div>
+    <div class="arc-coins">★ APRENDE DE LOS ERRORES ★</div>
+  </div>
+
+  <div class="arc-body">
+
+    <div class="arc-section-header s1-h"><i class="ti ti-building-bank" aria-hidden="true"></i> ATRACOS Y ENTORNO</div>
+
+    <div class="arc-item s1">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">01</span>
+        <span class="arc-q-text">Atraco sin valorar vida<span class="arc-q-tag">Valorar tu vida + RDE + /entorno</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un jugador intenta atracar a una persona en plena puerta del hospital, de día y con gente alrededor. Se acerca con un cuchillo y le exige el dinero sin preocuparse por las cámaras ni el entorno.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>No valora su vida (arriesga ir preso frente a cámaras y policías).</li>
+          <li>Incumple Rol de Entorno (zona con fuerte vigilancia).</li>
+          <li>No envía /entorno antes del rol agresivo.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> El rol debe anularse y el jugador sancionado por falta de IDP y RDE. Los atracos deben hacerse en lugares más lógicos, enviando siempre /entorno y considerando las consecuencias IC.</p>
+      </div>
+    </div>
+
+    <div class="arc-item s1">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">02</span>
+        <span class="arc-q-text">Atraco a trabajador<span class="arc-q-tag">Normas generales + Fair Play + RDE</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un grupo atraca a un basurero mientras hace su ruta de trabajo en plena avenida transitada.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>No está permitido atracar a trabajadores mientras cumplen su labor.</li>
+          <li>No consideran RDE (avenida con tránsito y cámaras).</li>
+          <li>No hay Fair Play (se aprovechan de alguien indefenso).</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> El rol queda anulado y los atracadores sancionados. Deben elegir víctimas lógicas, no trabajadores activos.</p>
+      </div>
+    </div>
+
+    <div class="arc-section-header s2-h"><i class="ti ti-car" aria-hidden="true"></i> CONDUCCIÓN Y PERSECUCIONES</div>
+
+    <div class="arc-item s2">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">03</span>
+        <span class="arc-q-text">MetaGaming en una persecución<span class="arc-q-tag">MG + Bad Driving + Evadir rol</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un jugador está en Discord con un amigo y este le avisa OOC que la policía lo busca en tal calle. El jugador entonces evita pasar por allí y conduce a toda velocidad, saltando semáforos sin motivo de rol.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>Usa información OOC dentro de IC (MG).</li>
+          <li>Conducción irreal sin rol justificado (Bad Driving).</li>
+          <li>Evade rol usando info externa.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> El jugador debería ignorar la info OOC y seguir su rol natural. Si es perseguido, conducir de forma coherente (usar callejones, esconderse, etc.). Sanción por MG y BD si reincide.</p>
+      </div>
+    </div>
+
+    <div class="arc-item s2">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">04</span>
+        <span class="arc-q-text">VDM en una persecución<span class="arc-q-tag">VDM + Fair Play + Accidente con vehículo</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un jugador, para detener a otro, lo atropella varias veces con el coche hasta dejarlo inconsciente.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>Vehicle Death Match.</li>
+          <li>No respeta la norma de que los coches no son armas.</li>
+          <li>No interpreta el accidente (choques repetidos).</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> Debe sancionarse por VDM. En un rol correcto, usaría estrategias de bloqueo, persecución o bajarse a pie.</p>
+      </div>
+    </div>
+
+    <div class="arc-section-header s3-h"><i class="ti ti-keyboard" aria-hidden="true"></i> COMANDOS Y SALIDA DE ROL</div>
+
+    <div class="arc-item s3">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">05</span>
+        <span class="arc-q-text">Abuso de /me y /do<span class="arc-q-tag">PowerGaming + /me + /do</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Durante un robo, un jugador pone "/me rompe la cerradura y la puerta se abre sin ruido" y "/do la policía no escucharía nada porque el lugar es aislado".</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>Usa /me y /do para manipular el entorno a su favor.</li>
+          <li>PG: acciones irreales y sin mecánicas de juego que lo respalden.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> El rol debe rehacerse. Solo se puede usar /me para acciones personales y /do para descripciones, no para inventar ventajas.</p>
+      </div>
+    </div>
+
+    <div class="arc-item s3">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">06</span>
+        <span class="arc-q-text">Rol cortado por OOC<span class="arc-q-tag">Salir de rol + OOC + Flood</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Durante una negociación de secuestro, un jugador empieza a discutir en el chat OOC diciendo “esto no vale, reportaré”. Repite mensajes varias veces, deteniendo la interpretación.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>Salir de rol y hablar OOC en medio de un rol.</li>
+          <li>Flood en el chat.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> Debe dejar que termine el rol y luego abrir reporte. El corte OOC genera sanción por evadir rol.</p>
+      </div>
+    </div>
+
+    <div class="arc-section-header s4-h"><i class="ti ti-skull" aria-hidden="true"></i> MUERTE Y COMBATE</div>
+
+    <div class="arc-item s4">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">07</span>
+        <span class="arc-q-text">Muerte sin rol<span class="arc-q-tag">DM + PK + RK</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un jugador ve a otro que días atrás lo insultó IC. Sin rol previo, le dispara y lo mata. Luego, tras ser reanimado (PK), vuelve a buscar venganza contra el mismo.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>Death Match (matar sin rol previo).</li>
+          <li>Revenge Kill (no respeta la pérdida de memoria tras PK).</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> El jugador es sancionado por DM y RK. La muerte debe estar justificada con rol previo y consecuencias IC.</p>
+      </div>
+    </div>
+
+    <div class="arc-section-header s5-h"><i class="ti ti-bug" aria-hidden="true"></i> JUEGO LIMPIO</div>
+
+    <div class="arc-item s5">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">08</span>
+        <span class="arc-q-text">Bug Abuse en robo<span class="arc-q-tag">BA + FP + Evadir rol</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un jugador descubre que puede duplicar ganzúas guardando y sacando del inventario. Usa esto para robar varios coches.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>BugAbuse.</li>
+          <li>Falta de Fair Play.</li>
+          <li>Obtiene ventaja ilegítima.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> Se sanciona con ban permanente. Debió reportar el bug y no aprovecharlo.</p>
+      </div>
+    </div>
+
+    <div class="arc-section-header s6-h"><i class="ti ti-player-pause" aria-hidden="true"></i> AFK Y EVASIÓN</div>
+
+    <div class="arc-item s6">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">09</span>
+        <span class="arc-q-text">AFK en medio de rol<span class="arc-q-tag">AFK + Evadir rol</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un jugador es arrestado por la policía. Justo cuando lo esposan, se queda AFK sin avisar, desapareciendo de la escena.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>AFK en medio de rol.</li>
+          <li>Evasión de rol policial.</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> Debe avisar OOC con un /ooc “me llaman por teléfono” o similar. La sanción aplica si reincide.</p>
+      </div>
+    </div>
+
+    <div class="arc-section-header s7-h"><i class="ti ti-disguise" aria-hidden="true"></i> SUPLANTACIÓN</div>
+
+    <div class="arc-item s7">
+      <div class="arc-q" onclick="arcToggle(this)">
+        <span class="arc-num">10</span>
+        <span class="arc-q-text">Hacerse pasar por policía<span class="arc-q-tag">IDP + Hacerse pasar por policía + Valorar vida</span></span>
+        <i class="ti ti-chevron-down arc-chevron" aria-hidden="true"></i>
+      </div>
+      <div class="arc-body-text">
+        <p><strong>Situación:</strong> Un jugador roba un uniforme de policía y con su coche personal intenta parar a otros ciudadanos fingiendo ser oficial.</p>
+        <p><strong>Lo que está mal:</strong></p>
+        <ul>
+          <li>Está prohibido hacerse pasar por policía.</li>
+          <li>Falta de IDP (cualquier ciudadano normal no podría hacerlo sin consecuencias).</li>
+          <li>No valora su vida (riesgo enorme si lo descubren).</li>
+        </ul>
+        <p class="arc-res"><strong>Resolución:</strong> Debe sancionarse. Si quiere rol policial, debe unirse a la facción oficial.</p>
+      </div>
+    </div>
+
+  </div>
+
+  <div class="arc-footer">© ARCADE RP — ALL RIGHTS RESERVED — PLAY FAIR</div>
+</div>
+
+<script>
+function arcToggle(el) {
+  el.parentElement.classList.toggle('open');
+}
+</script>
